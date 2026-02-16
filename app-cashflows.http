@@ -1,0 +1,155 @@
+## Global Variabel
+@BaseUrl = http://127.0.0.1:8080
+
+## CashFlows: Setup Data
+## ===========================================
+
+### Memuat data awal dari file data-awal.json
+# @name PostSetupData
+POST {{BaseUrl}}/cash-flows/setup
+Content-Type: application/json
+
+## CashFlows: CRUD
+## ===========================================
+### Mengambil semua data cash-flows
+# @name GetAllCashFlows
+GET {{BaseUrl}}/cash-flows
+Content-Type: application/json
+
+### Menambahkan data cash-flow baru 1
+# @name PostCashFlow1
+POST {{BaseUrl}}/cash-flows
+Content-Type: application/json
+
+{
+  "type": "Pengeluaran",
+  "source": "Tabungan",
+  "label": "kebutuhan,elektronik",
+  "amount": 80000,
+  "description": "Membeli mouse dengan merek Gamen"
+}
+### Mengambil semua data cash-flows
+# @name GetAllCashFlows
+GET {{BaseUrl}}/cash-flows
+Content-Type: application/json
+
+### Menambahkan data cash-flow baru 1
+# @name PostCashFlow1
+POST {{BaseUrl}}/cash-flows
+Content-Type: application/json
+
+{
+  "type": "Pengeluaran",
+  "source": "Tabungan",
+  "label": "kebutuhan,elektronik",
+  "amount": 80000,
+  "description": "Membeli mouse dengan merek Gamen"
+}
+### Menambahkan data cash-flow baru 1
+# @name PostCashFlow1
+POST {{BaseUrl}}/cash-flows
+Content-Type: application/json
+
+{
+  "type": "Pengeluaran",
+  "source": "Tabungan",
+  "label": "kebutuhan,elektronik",
+  "amount": 80000,
+  "description": "Membeli mouse"
+}
+### Menambahkan data cash-flow baru 2
+# @name PostCashFlow2
+POST {{BaseUrl}}/cash-flows
+Content-Type: application/json
+
+{
+  "type": "Pemasukan",
+  "source": "Tunai",
+  "label": "kebutuhan,alat-mandi",
+  "amount": 50000,
+  "description": "Menjual sabun"
+}
+
+> {%
+    client.global.set("cashFlowId", response.body.data.cashFlowId);
+%}
+### Mengambil data cash-flow berdasarkan id-nya
+# @name GetCashFlowById
+GET {{BaseUrl}}/cash-flows/{{cashFlowId}}
+Content-Type: application/json
+
+### Mengubah data cash-flow berdasarkan id-nya
+# @name PutCashFlow
+PUT {{BaseUrl}}/cash-flows/{{cashFlowId}}
+Content-Type: application/json
+
+{
+  "type": "Pengeluaran",
+  "source": "Tabungan",
+  "label": "kebutuhan,elektronik",
+  "amount": 90000,
+  "description": "Membeli mouse baru"
+}
+
+### Menghapus data cash-flow berdasarkan id-nya
+# @name DeleteCashFlow
+DELETE {{BaseUrl}}/cash-flows/{{cashFlowId}}
+Content-Type: application/json
+### Mengambil data cash-flow berdasarkan id-nya
+# @name GetCashFlowById
+GET {{BaseUrl}}/cash-flows/{{cashFlowId}}
+Content-Type: application/json
+
+### Mengubah data cash-flow berdasarkan id-nya
+# @name PutCashFlow
+PUT {{BaseUrl}}/cash-flows/{{cashFlowId}}
+Content-Type: application/json
+
+{
+  "type": "Pengeluaran",
+  "source": "Tabungan",
+  "label": "kebutuhan,elektronik",
+  "amount": 80000,
+  "description": "Membeli 1 mouse"
+}
+
+### Menghapus data cash-flow berdasarkan id-nya
+# @name DeleteCashFlow
+DELETE {{BaseUrl}}/cash-flows/{{cashFlowId}}
+Content-Type: application/json
+
+## CashFlows: Extends
+## ===========================================
+
+### Mengambil semua data tipe cash-flows
+GET {{BaseUrl}}/cash-flows/types
+
+### Mengambil semua data source cash-flows
+GET {{BaseUrl}}/cash-flows/sources
+
+### Mengambil semua data label cash-flows
+GET {{BaseUrl}}/cash-flows/labels
+
+### Filter type
+GET {{BaseUrl}}/cash-flows?type=pemasukan
+
+### Filter source
+GET {{BaseUrl}}/cash-flows?source=tabungan
+
+### Filter labels
+GET {{BaseUrl}}/cash-flows?labels=alat-mandi,elektronik
+
+### Filter amount >=
+GET {{BaseUrl}}/cash-flows?gteAmount=80000
+
+### Filter amount <=
+GET {{BaseUrl}}/cash-flows?lteAmount=50000
+
+### Filter description
+GET {{BaseUrl}}/cash-flows?search=sabun
+
+### Filter tanggal awal
+GET {{BaseUrl}}/cash-flows?startDate=30-01-2026
+
+### Filter tanggal akhir
+GET {{BaseUrl}}/cash-flows?endDate=01-01-2026
